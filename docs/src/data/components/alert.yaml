@@ -1,0 +1,116 @@
+name: Alert
+description: A notification or status message.
+keywords: [alert, error, status, warning, message, validation]
+related_components: [Banner]
+properties:
+  variant:
+    description: Sets the visual style of the Alert
+    type: string
+    valid_values: [default, subtle]
+    default_value: default
+  title:
+    description: Optional text to show at the top of the Alert
+    type: string
+    default_value: ''
+  status:
+    description: The status of the operation responsible for the Alert
+    type: string
+    valid_values: [error, warning, success, info]
+    default_value: ''
+anatomy:
+  - code: '<div class="cd-alert cd-status-...">'
+  - children:
+    - code: '<div class="cd-alert-content">'
+    - children:
+      - code: '<div class="cd-alert-title">'
+      - children:
+        - description: Title of the Alert
+      - code: '</div>'
+    - children:
+      - description: Body of the Alert
+    - code: '</div>'
+  - code: '</div>'
+minimal_usage: |
+  <div class="cd-alert cd-status-info">
+    <div class="cd-alert-content">
+      Hello World
+    </div>
+  </div>
+playground: |
+  <div class="cd-alert" x-bind:class="'cd-variant-' + variant + ' cd-status-' + status">
+    <div class="cd-alert-content">
+      <div class="cd-alert-title" x-text="title"></div>
+      Alert Content
+    </div>
+  </div>
+examples:
+  - title: Statuses
+    description: |
+      To create an Alert, create a `div` with the class `cd-alert`.
+      Inside it, create another `div` with the class `cd-alert-content`.
+      Place the desired message inside the `cd-alert-content` element.
+      
+      Every Alert must have exactly one **status**, which you can set by adding
+      one of the following additional classes to the root element:
+
+      - `cd-status-info`
+      - `cd-status-success`
+      - `cd-status-warning`
+      - `cd-status-error`
+    code: |
+      <div class="cd-alert cd-status-info">
+        <div class="cd-alert-content">
+          No payment is due at this time.
+        </div>
+      </div>
+      <div class="cd-alert cd-status-success">
+        <div class="cd-alert-content">
+          Your profile was updated successfully.
+        </div>
+      </div>
+      <div class="cd-alert cd-status-warning">
+        <div class="cd-alert-content">
+          Your connection is unstable.
+        </div>
+      </div>
+      <div class="cd-alert cd-status-error">
+        <div class="cd-alert-content">
+          Your request couldn't be processed at this time.
+          Please try again later.
+        </div>
+      </div>
+  - title: Subtle
+    description: |
+      To make an Alert less visually prominent, add the `cd-variant-subtle` class to its root element.
+    code: |
+      <div class="cd-alert cd-status-info cd-variant-subtle">
+        <div class="cd-alert-content">
+          No payment is due at this time.
+        </div>
+      </div>
+      <div class="cd-alert cd-status-success cd-variant-subtle">
+        <div class="cd-alert-content">
+          Your profile was updated successfully.
+        </div>
+      </div>
+      <div class="cd-alert cd-status-warning cd-variant-subtle">
+        <div class="cd-alert-content">
+          Your connection is unstable.
+        </div>
+      </div>
+      <div class="cd-alert cd-status-error cd-variant-subtle">
+        <div class="cd-alert-content">
+          Your request couldn't be processed at this time.
+          Please try again later.
+        </div>
+      </div>
+  - title: Title
+    description: |
+      To add a **title** to an Alert, add the class `cd-alert-title` to the first child of the `cd-alert-content` element.
+    code: |
+      <div class="cd-alert cd-status-info">
+        <div class="cd-alert-content">
+          <p class="cd-alert-title">Fun Fact</p>
+          <p>The tip of a shoelace is called an aglet.</p>
+        </div>
+      </div>

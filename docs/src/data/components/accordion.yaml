@@ -1,0 +1,113 @@
+name: Accordion
+description: A stack of panels that can be expanded or collapsed.
+keywords: [accordion, panel, toggle, collapse, collapsible, details, disclosure, expandable]
+related_components: []
+properties:
+  variant:
+    description: Sets the visual style of the Accordion
+    type: string
+    valid_values: [default, subtle]
+    default_value: default
+anatomy:
+  - code: '<div class="cd-accordion">'
+  - children:
+    - code: '<details>'
+    - children:
+      - code: '<summary>'
+      - children:
+        - description: Panel Title
+      - code: '</summary>'
+    - children:
+      - description: Panel Contents
+    - code: '</details>'
+  - code: '</div>'
+minimal_usage: |
+  <div class="cd-accordion">
+    <details>
+      <summary>Title 1</summary>
+      Content 1
+    </details>
+  </div>
+playground: |
+  <div class="cd-accordion" x-bind:class="'cd-variant-' + variant">
+    <details>
+      <summary>Title</summary>
+      Content
+    </details>
+  </div>
+examples:
+  - title: Standard Accordion
+    description: |
+      To create an Accordion, wrap one or more [`details`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details) elements in a `div` with the class `cd-accordion`.
+    code: |
+      <div class="cd-accordion">
+        <details>
+          <summary>Section 1</summary>
+          Content for section 1
+        </details>
+        <details>
+          <summary>Section 2</summary>
+          Content for section 2
+        </details>
+        <details>
+          <summary>Section 3</summary>
+          Content for section 3
+        </details>
+      </div>
+  - title: Single Panel
+    description: |
+      To create a single collapsible panel, follow the same pattern, only using one `details` element.
+    code: |
+      <div class="cd-accordion">
+        <details>
+          <summary>Hello World</summary>
+
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+          tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+          quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+          consequat.
+        </details>
+      </div>
+  - title: Multiple Panels (Exclusive)
+    description: |
+      To create an Accordion with multiple panels where only one panel can be
+      open at a time, add a `name` attribute to each `details` element in
+      the Accordion.
+
+      Make sure to use the same name for _all_ the `details` elements within
+      a given Accordion, and that no two Accordions share the same name.
+
+      _Hint: this behavior is similar to how you group radio buttons._
+    code: |
+      <div class="cd-accordion">
+        <details name="accordion-1">
+          <summary>Section 1</summary>
+          Content for section 1
+        </details>
+        <details name="accordion-1">
+          <summary>Section 2</summary>
+          Content for section 2
+        </details>
+        <details name="accordion-1">
+          <summary>Section 3</summary>
+          Content for section 3
+        </details>
+      </div>
+  - title: Subtle
+    description: |
+      You can use the borderless **subtle** variant by adding the `cd-variant-subtle` class in addition to the `cd-accordion` class.
+    code: |
+      <div class="cd-accordion cd-variant-subtle">
+        <details>
+          <summary>Section 1</summary>
+          Content for section 1
+        </details>
+        <details>
+          <summary>Section 2</summary>
+          Content for section 2
+        </details>
+        <details>
+          <summary>Section 3</summary>
+          Content for section 3
+        </details>
+      </div>
