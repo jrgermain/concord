@@ -169,6 +169,8 @@ const snakeCaseToTitleCase = (str: string) =>
       ))}
     </>
   )}
+
+  {!!data.docs_css && <style is:inline set:text={data.docs_css} />}
 </ComponentDocumentation>
 <style>
   .playground-result {

@@ -38,6 +38,7 @@ export const componentDefinitionSchema = z.object({
     )
     .default([]),
   playground: z.string().optional(),
+  docs_css: z.string().optional(),
 });
 
 export type ComponentDefinition = z.infer<typeof componentDefinitionSchema>;
